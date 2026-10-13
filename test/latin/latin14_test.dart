@@ -30,24 +30,34 @@ void main() {
     });
 
     test('Decode latin 14', () {
-      final bytes = const Latin14Encoder()
-          .convert('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.');
-      expect(const Latin14Decoder().convert(bytes),
-          'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.');
-    });
-
-    test('Decode latin 14 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Latin14Encoder().convert(
+        'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.',
+      );
       expect(
-          const Latin14Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
-          'Ææ�');
+        const Latin14Decoder().convert(bytes),
+        'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.',
+      );
     });
 
-    test('Decode latin 14 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin14Decoder().convert([0xC6, 0xE6, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 14 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Latin14Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
+          'Ææ�',
+        );
+      },
+    );
+
+    test(
+      'Decode latin 14 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin14Decoder().convert([0xC6, 0xE6, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,21 +67,28 @@ void main() {
     });
 
     test('encode latin 14', () {
-      final bytes = const Latin14Encoder()
-          .convert('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.');
+      final bytes = const Latin14Encoder().convert(
+        'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
       expect(
-          bytes,
-          const Latin14Codec().encode(
-              'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.'));
+        bytes,
+        const Latin14Codec().encode(
+          'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.',
+        ),
+      );
       expect(
-          bytes,
-          const Latin14Codec(allowInvalid: true).encode(
-              'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.'));
+        bytes,
+        const Latin14Codec(
+          allowInvalid: true,
+        ).encode('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.'),
+      );
       expect(
-          bytes,
-          const Latin14Codec(allowInvalid: false).encode(
-              'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.'));
+        bytes,
+        const Latin14Codec(
+          allowInvalid: false,
+        ).encode('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.'),
+      );
     });
 
     test('encode more latin 14 ', () {
@@ -91,20 +108,29 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 14 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin14Encoder(allowInvalid: true)
-          .convert('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.�');
-      expect(const Latin14Decoder().convert(bytes),
-          'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.?');
-    });
+    test(
+      'encode latin 14 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin14Encoder(
+          allowInvalid: true,
+        ).convert('Má tú ag lorg cara gan locht, béidh tú gan cara go deo.�');
+        expect(
+          const Latin14Decoder().convert(bytes),
+          'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.?',
+        );
+      },
+    );
 
-    test('encode latin 14 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+    test(
+      'encode latin 14 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Latin14Encoder().convert(
-              'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.�'),
-          throwsA(isA<FormatException>()));
-    });
+            'Má tú ag lorg cara gan locht, béidh tú gan cara go deo.�',
+          ),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

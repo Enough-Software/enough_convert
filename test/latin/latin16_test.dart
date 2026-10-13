@@ -30,24 +30,34 @@ void main() {
     });
 
     test('Decode latin 16', () {
-      final bytes =
-          const Latin16Encoder().convert('Örülök, hogy találkoztunk!');
+      final bytes = const Latin16Encoder().convert(
+        'Örülök, hogy találkoztunk!',
+      );
       expect(
-          const Latin16Decoder().convert(bytes), 'Örülök, hogy találkoztunk!');
+        const Latin16Decoder().convert(bytes),
+        'Örülök, hogy találkoztunk!',
+      );
     });
 
-    test('Decode latin 16 with invalid value when invalid input is allowed',
-        () {
-      expect(
+    test(
+      'Decode latin 16 with invalid value when invalid input is allowed',
+      () {
+        expect(
           const Latin16Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
-          'Ææ�');
-    });
+          'Ææ�',
+        );
+      },
+    );
 
-    test('Decode latin 16 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin16Decoder().convert([0xC6, 0xE6, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 16 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin16Decoder().convert([0xC6, 0xE6, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,18 +67,23 @@ void main() {
     });
 
     test('encode latin 16', () {
-      final bytes =
-          const Latin16Encoder().convert('Örülök, hogy találkoztunk!');
+      final bytes = const Latin16Encoder().convert(
+        'Örülök, hogy találkoztunk!',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin16Codec().encode('Örülök, hogy találkoztunk!'));
       expect(
-          bytes,
-          const Latin16Codec(allowInvalid: true)
-              .encode('Örülök, hogy találkoztunk!'));
+        bytes,
+        const Latin16Codec(
+          allowInvalid: true,
+        ).encode('Örülök, hogy találkoztunk!'),
+      );
       expect(
-          bytes,
-          const Latin16Codec(allowInvalid: false)
-              .encode('Örülök, hogy találkoztunk!'));
+        bytes,
+        const Latin16Codec(
+          allowInvalid: false,
+        ).encode('Örülök, hogy találkoztunk!'),
+      );
     });
 
     test('encode more latin 16 ', () {
@@ -88,19 +103,27 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 16 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin16Encoder(allowInvalid: true)
-          .convert('Örülök, hogy találkoztunk!�');
-      expect(
-          const Latin16Decoder().convert(bytes), 'Örülök, hogy találkoztunk!?');
-    });
+    test(
+      'encode latin 16 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin16Encoder(
+          allowInvalid: true,
+        ).convert('Örülök, hogy találkoztunk!�');
+        expect(
+          const Latin16Decoder().convert(bytes),
+          'Örülök, hogy találkoztunk!?',
+        );
+      },
+    );
 
-    test('encode latin 16 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+    test(
+      'encode latin 16 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Latin16Encoder().convert('Örülök, hogy találkoztunk!�'),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

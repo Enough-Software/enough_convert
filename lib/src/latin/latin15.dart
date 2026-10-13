@@ -8,9 +8,7 @@ class Latin15Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin15Codec({
-    this.allowInvalid = false,
-  });
+  const Latin15Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin15Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin15Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin15SymbolMap, allowInvalid: allowInvalid);
+  const Latin15Encoder({bool allowInvalid = false})
+    : super(_latin15SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 15 /  iso-88515-15 data.
@@ -49,14 +46,13 @@ class Latin15Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin15Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin15Symbols, allowInvalid: allowInvalid);
+  const Latin15Decoder({bool allowInvalid = false})
+    : super(_latin15Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin15Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '¡¢£€¥Š§š©ª«¬\u{00AD}®¯°±²³Žµ¶·ž¹º»ŒœŸ¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ';
 const Map<int, int> _latin15SymbolMap = {
   161: 161,

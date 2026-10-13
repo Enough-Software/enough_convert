@@ -27,24 +27,33 @@ void main() {
 
     test('Decode latin 4', () {
       expect(const Latin4Decoder().convert([0xC4, 0xD6, 0xFC]), 'ÄÖü');
-      final bytes =
-          const Latin4Encoder().convert('hello world motörhead ruleß ok ô');
-      expect(const Latin4Decoder().convert(bytes),
-          'hello world motörhead ruleß ok ô');
+      final bytes = const Latin4Encoder().convert(
+        'hello world motörhead ruleß ok ô',
+      );
+      expect(
+        const Latin4Decoder().convert(bytes),
+        'hello world motörhead ruleß ok ô',
+      );
     });
 
     test('Decode latin 4 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin4Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ÄÖü�');
+        const Latin4Decoder(
+          allowInvalid: true,
+        ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+        'ÄÖü�',
+      );
     });
 
-    test('Decode latin 4 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin4Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 4 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin4Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -60,7 +69,9 @@ void main() {
 
       /// this works because umlauts are at the same position as in latin-1
       expect(
-          bytes, dart_convert.latin1.encode('hello world motörhead ruleß ok'));
+        bytes,
+        dart_convert.latin1.encode('hello world motörhead ruleß ok'),
+      );
       bytes = const Latin4Encoder().convert('Priecājos iepazīties!');
       expect(bytes.any((element) => element > 0xFF), false);
     });
@@ -84,10 +95,14 @@ void main() {
       expect(const Latin4Decoder().convert(bytes), 'ÄÖü?');
     });
 
-    test('encode latin 4 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin4Encoder().convert('ÄÖü�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 4 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin4Encoder().convert('ÄÖü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

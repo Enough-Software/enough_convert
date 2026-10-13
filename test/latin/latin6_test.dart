@@ -35,15 +35,20 @@ void main() {
 
     test('Decode latin 6 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin6Decoder(allowInvalid: true).convert([0xC4, 0xD6, 0xFF1]),
-          'ؤض�');
+        const Latin6Decoder(allowInvalid: true).convert([0xC4, 0xD6, 0xFF1]),
+        'ؤض�',
+      );
     });
 
-    test('Decode latin 6 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin6Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 6 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin6Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,9 +62,13 @@ void main() {
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin6Codec().encode('سعدت بلقائك'));
       expect(
-          bytes, const Latin6Codec(allowInvalid: true).encode('سعدت بلقائك'));
+        bytes,
+        const Latin6Codec(allowInvalid: true).encode('سعدت بلقائك'),
+      );
       expect(
-          bytes, const Latin6Codec(allowInvalid: false).encode('سعدت بلقائك'));
+        bytes,
+        const Latin6Codec(allowInvalid: false).encode('سعدت بلقائك'),
+      );
     });
 
     test('encode more latin 6 ', () {
@@ -77,15 +86,20 @@ void main() {
     });
 
     test('encode latin 6 with invalid value when invalid input is allowed', () {
-      final bytes =
-          const Latin6Encoder(allowInvalid: true).convert('سعدت بلقائك�');
+      final bytes = const Latin6Encoder(
+        allowInvalid: true,
+      ).convert('سعدت بلقائك�');
       expect(const Latin6Decoder().convert(bytes), 'سعدت بلقائك?');
     });
 
-    test('encode latin 6 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin6Encoder().convert('سعدت بلقائك�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 6 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin6Encoder().convert('سعدت بلقائك�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

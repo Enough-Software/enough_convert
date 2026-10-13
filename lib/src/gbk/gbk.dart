@@ -57,9 +57,9 @@ class GbkCodec extends Encoding {
   /// If [allowInvalid] is not given, it defaults to the `allowInvalid` that
   /// was used to instantiate `this`.
   @override
-  String decode(List<int> codeUnits, {bool? allowInvalid}) =>
-      GbkDecoder(allowInvalid: allowInvalid ?? _allowInvalid)
-          .convert(codeUnits);
+  String decode(List<int> codeUnits, {bool? allowInvalid}) => GbkDecoder(
+    allowInvalid: allowInvalid ?? _allowInvalid,
+  ).convert(codeUnits);
 
   @override
   GbkDecoder get decoder =>
@@ -101,12 +101,9 @@ class GbkEncoder extends Converter<String, List<int>> {
   @override
   StringConversionSink startChunkedConversion(Sink<List<int>> sink) =>
       _GbkEncoderSink(
-          (sink is ByteConversionSink) ? sink : ByteConversionSink.from(sink),
-          _GbkStreamEncoder());
-
-  // Override the base-classes bind, to provide a better type.
-  @override
-  Stream<List<int>> bind(Stream<String> stream) => super.bind(stream);
+        (sink is ByteConversionSink) ? sink : ByteConversionSink.from(sink),
+        _GbkStreamEncoder(),
+      );
 }
 
 /// This class encodes Strings to UTF-8 code units (unsigned 8 bit integers).
@@ -114,7 +111,7 @@ class _GbkStreamEncoder {
   _GbkStreamEncoder() : this.withBufferSize(_defaultByteBufferSize);
 
   _GbkStreamEncoder.withBufferSize(int bufferSize)
-      : _buffer = _createBuffer(bufferSize);
+    : _buffer = _createBuffer(bufferSize);
 
   final Uint8List _buffer;
 
@@ -215,8 +212,11 @@ class GbkDecoder extends Converter<List<int>, String> {
     final oneBytes = _scanOneByteCharacters(codeUnits, start, usedEnd);
     StringBuffer buffer;
     if (oneBytes > 0) {
-      final firstPart =
-          String.fromCharCodes(codeUnits, usedStart, usedStart + oneBytes);
+      final firstPart = String.fromCharCodes(
+        codeUnits,
+        usedStart,
+        usedStart + oneBytes,
+      );
       usedStart += oneBytes;
       if (usedStart == usedEnd) {
         return firstPart;
@@ -249,8 +249,6 @@ class GbkDecoder extends Converter<List<int>, String> {
   }
 
   // Override the base-classes bind, to provide a better type.
-  @override
-  Stream<String> bind(Stream<List<int>> stream) => super.bind(stream);
 }
 
 /// Decodes GBK code units.
@@ -258,12 +256,14 @@ class GbkDecoder extends Converter<List<int>, String> {
 /// Forwards the decoded strings to the given [StringConversionSink].
 class _GbkConversionSink extends ByteConversionSink {
   _GbkConversionSink(StringConversionSink sink, {required bool allowInvalid})
-      : this._(sink, StringBuffer(), allowInvalid);
+    : this._(sink, StringBuffer(), allowInvalid);
 
   _GbkConversionSink._(
-      this._chunkedSink, StringBuffer stringBuffer, bool allowInvalid)
-      : _decoder = _GbkStreamDecoder(stringBuffer, allowInvalid: allowInvalid),
-        _buffer = stringBuffer;
+    this._chunkedSink,
+    StringBuffer stringBuffer,
+    bool allowInvalid,
+  ) : _decoder = _GbkStreamDecoder(stringBuffer, allowInvalid: allowInvalid),
+      _buffer = stringBuffer;
 
   final _GbkStreamDecoder _decoder;
   final StringConversionSink _chunkedSink;
@@ -309,7 +309,7 @@ class _GbkConversionSink extends ByteConversionSink {
 ///
 class _GbkStreamDecoder {
   _GbkStreamDecoder(this._stringSink, {required bool allowInvalid})
-      : _allowInvalid = allowInvalid;
+    : _allowInvalid = allowInvalid;
   // throw exception or not
   final bool _allowInvalid;
 
@@ -350,7 +350,9 @@ class _GbkStreamDecoder {
       final char = _gbkToUtf16Map[code];
       if (char == null && !_allowInvalid) {
         throw FormatException(
-            'Bad GBK encoding 0x${code.toRadixString(16)}', code);
+          'Bad GBK encoding 0x${code.toRadixString(16)}',
+          code,
+        );
       }
       if (char != null) {
         _stringSink.write(String.fromCharCode(char));
@@ -380,14 +382,17 @@ class _GbkStreamDecoder {
         final char = _gbkToUtf16Map[code];
         if (char == null && !_allowInvalid) {
           throw FormatException(
-              'Bad GBK encoding 0x${code.toRadixString(16)}', code);
+            'Bad GBK encoding 0x${code.toRadixString(16)}',
+            code,
+          );
         }
 
         if (char != null) {
           _stringSink.write(String.fromCharCode(char));
         } else {
-          _stringSink
-              .write(String.fromCharCode(unicodeReplacementCharacterRune));
+          _stringSink.write(
+            String.fromCharCode(unicodeReplacementCharacterRune),
+          );
         }
       }
     }

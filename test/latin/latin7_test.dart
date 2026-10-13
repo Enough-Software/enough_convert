@@ -35,15 +35,20 @@ void main() {
 
     test('Decode latin 7 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin7Decoder(allowInvalid: true).convert([0xC4, 0xD7, 0xFF1]),
-          'ΔΧ�');
+        const Latin7Decoder(allowInvalid: true).convert([0xC4, 0xD7, 0xFF1]),
+        'ΔΧ�',
+      );
     });
 
-    test('Decode latin 7 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin7Decoder().convert([0xC4, 0xD7, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 7 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin7Decoder().convert([0xC4, 0xD7, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,13 +62,17 @@ void main() {
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin7Codec().encode('Χαίρομαι που σας γνωρίζω!'));
       expect(
-          bytes,
-          const Latin7Codec(allowInvalid: true)
-              .encode('Χαίρομαι που σας γνωρίζω!'));
+        bytes,
+        const Latin7Codec(
+          allowInvalid: true,
+        ).encode('Χαίρομαι που σας γνωρίζω!'),
+      );
       expect(
-          bytes,
-          const Latin7Codec(allowInvalid: false)
-              .encode('Χαίρομαι που σας γνωρίζω!'));
+        bytes,
+        const Latin7Codec(
+          allowInvalid: false,
+        ).encode('Χαίρομαι που σας γνωρίζω!'),
+      );
     });
 
     test('encode more latin 7 ', () {
@@ -83,16 +92,23 @@ void main() {
     });
 
     test('encode latin 7 with invalid value when invalid input is allowed', () {
-      final bytes = const Latin7Encoder(allowInvalid: true)
-          .convert('Χαίρομαι που σας γνωρίζω!�');
+      final bytes = const Latin7Encoder(
+        allowInvalid: true,
+      ).convert('Χαίρομαι που σας γνωρίζω!�');
       expect(
-          const Latin7Decoder().convert(bytes), 'Χαίρομαι που σας γνωρίζω!?');
+        const Latin7Decoder().convert(bytes),
+        'Χαίρομαι που σας γνωρίζω!?',
+      );
     });
 
-    test('encode latin 7 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin7Encoder().convert('Χαίρομαι που σας γνωρίζω!�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 7 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin7Encoder().convert('Χαίρομαι που σας γνωρίζω!�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

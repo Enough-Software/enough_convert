@@ -8,9 +8,7 @@ class Latin9Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin9Codec({
-    this.allowInvalid = false,
-  });
+  const Latin9Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin9Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin9Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin9SymbolMap, allowInvalid: allowInvalid);
+  const Latin9Encoder({bool allowInvalid = false})
+    : super(_latin9SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 9 /  iso-8859-9 data.
@@ -49,14 +46,13 @@ class Latin9Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin9Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin9Symbols, allowInvalid: allowInvalid);
+  const Latin9Decoder({bool allowInvalid = false})
+    : super(_latin9Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin9Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '¡¢£¤¥¦§¨©ª«¬\u{00AD}®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ';
 const Map<int, int> _latin9SymbolMap = {
   161: 161,

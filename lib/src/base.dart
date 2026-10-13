@@ -17,16 +17,19 @@ class BaseDecoder extends dart_convert.Converter<List<int>, String> {
   /// Set [allowInvalid] to true in case invalid characters sequences
   /// should be at least readable.
   const BaseDecoder(this.symbols, this.startIndex, {this.allowInvalid = false})
-      : startBlock = null,
-        assert(symbols.length == 255 - startIndex, 'invalid length of symbols');
+    : startBlock = null,
+      assert(symbols.length == 255 - startIndex, 'invalid length of symbols');
 
   /// Creates a a base decoder with a non-ascii start block
   const BaseDecoder.withNonAsciiStartBlock(
-      String startBlock, this.symbols, this.startIndex,
-      {this.allowInvalid = false})
-      // ignore: prefer_initializing_formals, unnecessary_this
-      : this.startBlock = startBlock,
-        assert(symbols.length == 255 - startIndex, 'invalid length of symbols');
+    String startBlock,
+    this.symbols,
+    this.startIndex, {
+    this.allowInvalid = false,
+  })
+    // ignore: prefer_initializing_formals, unnecessary_this
+    : this.startBlock = startBlock,
+       assert(symbols.length == 255 - startIndex, 'invalid length of symbols');
 
   /// The start pattern for partially non-Ascii compliant character sets
   /// like DOS-Latin-1 / cp-850.
@@ -54,9 +57,11 @@ class BaseDecoder extends dart_convert.Converter<List<int>, String> {
       final byte = input[i];
       if ((byte & ~0xFF) != 0) {
         if (!allowInvalid) {
-          throw FormatException('Invalid value in input: $byte '
-              'at position $i '
-              'in "${String.fromCharCodes(input, start, usedEnd)}"');
+          throw FormatException(
+            'Invalid value in input: $byte '
+            'at position $i '
+            'in "${String.fromCharCodes(input, start, usedEnd)}"',
+          );
         } else {
           modified ??= List.from(input);
           modified[i] = 0xFFFD; // unicode �
@@ -121,9 +126,11 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
     final map = <int, int>{};
     var index = 0;
     if (runes.length != 255 - startIndex) {
-      print('WARNING: there are not ${255 - startIndex} symbols '
-          'but ${runes.length} runes in the specified map - '
-          'is the given startIndex $startIndex correct?');
+      print(
+        'WARNING: there are not ${255 - startIndex} symbols '
+        'but ${runes.length} runes in the specified map - '
+        'is the given startIndex $startIndex correct?',
+      );
     }
     for (final rune in runes) {
       if (rune != 0x3F) {
@@ -134,13 +141,15 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
           final firstIndex = symbols.indexOf(symbol);
           final lastIndex = symbols.lastIndexOf(symbol);
           throw FormatException(
-              'Duplicate value $value for symbols "$symbol" at index $index '
-              '- in symbols to found at $firstIndex and $lastIndex');
+            'Duplicate value $value for symbols "$symbol" at index $index '
+            '- in symbols to found at $firstIndex and $lastIndex',
+          );
         }
         if (value <= startIndex) {
           final symbol = symbols.substring(index, index + 1);
           throw FormatException(
-              'Invalid value $value for "$symbol" at index $index');
+            'Invalid value $value for "$symbol" at index $index',
+          );
         }
         map[rune] = value;
         print('\t$rune: $value,');
@@ -164,8 +173,9 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
         if (value == null) {
           if (!allowInvalid) {
             throw FormatException(
-                'Invalid value in input: "${String.fromCharCode(rune)}" '
-                '/ ($rune) at index $i of "$input"');
+              'Invalid value in input: "${String.fromCharCode(rune)}" '
+              '/ ($rune) at index $i of "$input"',
+            );
           } else {
             runesList[i] = 0x3F; // ?
           }
@@ -179,7 +189,8 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
 
   @override
   dart_convert.StringConversionSink startChunkedConversion(
-      Sink<List<int>> sink) {
+    Sink<List<int>> sink,
+  ) {
     dart_convert.ByteConversionSink byteSink;
     if (sink is dart_convert.ByteConversionSink) {
       byteSink = sink;
@@ -195,11 +206,7 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
 /// Compare `BaseDecoder.startChunkedConversion(...)`.
 class BaseDecoderSink extends dart_convert.ByteConversionSinkBase {
   /// Creates a new basic decoder sink
-  BaseDecoderSink(
-    this.sink,
-    this.decoder, {
-    required this.allowInvalid,
-  });
+  BaseDecoderSink(this.sink, this.decoder, {required this.allowInvalid});
 
   /// The used string conversion sink
   final dart_convert.StringConversionSink sink;
@@ -251,10 +258,11 @@ class BaseDecoderSink extends dart_convert.ByteConversionSinkBase {
       final char = source[i];
       if (char < 0 || char > 0xff) {
         throw FormatException(
-            'Source contains non-8-bit character '
-            'code 0x${char.toRadixString(16)} at $i.',
-            source,
-            i);
+          'Source contains non-8-bit character '
+          'code 0x${char.toRadixString(16)} at $i.',
+          source,
+          i,
+        );
       }
     }
   }

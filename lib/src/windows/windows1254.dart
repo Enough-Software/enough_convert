@@ -8,9 +8,7 @@ class Windows1254Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Windows1254Codec({
-    this.allowInvalid = false,
-  });
+  const Windows1254Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Windows1254Decoder extends WindowsDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Windows1254Decoder({
-    bool allowInvalid = false,
-  }) : super(_cp1254Symbols, allowInvalid: allowInvalid);
+  const Windows1254Decoder({bool allowInvalid = false})
+    : super(_cp1254Symbols, allowInvalid: allowInvalid);
 }
 
 /// Encodes texts into windows 1254 data
@@ -49,14 +46,13 @@ class Windows1254Encoder extends WindowsEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Windows1254Encoder({
-    bool allowInvalid = false,
-  }) : super(_cp1254Map, allowInvalid: allowInvalid);
+  const Windows1254Encoder({bool allowInvalid = false})
+    : super(_cp1254Map, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _cp1254Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '€?‚ƒ„…†‡ˆ‰Š‹Œ????‘’“”•–—˜™š›œ??Ÿ\u{00A0}¡¢£¤¥¦§¨©ª«¬\u{00AD}®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖ×ØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ';
 const Map<int, int> _cp1254Map = {
   8364: 128,

@@ -26,27 +26,36 @@ void main() {
 
     test('Decode Windows1253', () {
       expect(const Windows1253Decoder().convert([0xC4, 0xD6, 0xFC]), 'ΔΦό');
-      final bytes =
-          const Windows1253Encoder().convert('Χαίρομαι που σας γνωρίζω!');
-      expect(const Windows1253Decoder().convert(bytes),
-          'Χαίρομαι που σας γνωρίζω!');
-    });
-
-    test('Decode Windows1253 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Windows1253Encoder().convert(
+        'Χαίρομαι που σας γνωρίζω!',
+      );
       expect(
-          const Windows1253Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ΔΦό�');
+        const Windows1253Decoder().convert(bytes),
+        'Χαίρομαι που σας γνωρίζω!',
+      );
     });
 
     test(
-        'Decode Windows1253 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+      'Decode Windows1253 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Windows1253Decoder(
+            allowInvalid: true,
+          ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          'ΔΦό�',
+        );
+      },
+    );
+
+    test(
+      'Decode Windows1253 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Windows1253Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -76,18 +85,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode Windows1253 with invalid value when invalid input is allowed',
-        () {
-      final bytes =
-          const Windows1253Encoder(allowInvalid: true).convert('ΔΦό�');
-      expect(const Windows1253Decoder().convert(bytes), 'ΔΦό?');
-    });
+    test(
+      'encode Windows1253 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Windows1253Encoder(
+          allowInvalid: true,
+        ).convert('ΔΦό�');
+        expect(const Windows1253Decoder().convert(bytes), 'ΔΦό?');
+      },
+    );
 
     test(
-        'encode Windows1253 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Windows1253Encoder().convert('ΔΦό�'),
-          throwsA(isA<FormatException>()));
-    });
+      'encode Windows1253 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Windows1253Encoder().convert('ΔΦό�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

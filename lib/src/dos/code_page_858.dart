@@ -10,9 +10,7 @@ class CodePage858Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const CodePage858Codec({
-    this.allowInvalid = false,
-  });
+  const CodePage858Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -40,12 +38,8 @@ class CodePage858Decoder extends DosCodePageDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed, it will be decoded to �
-  const CodePage858Decoder({
-    bool allowInvalid = false,
-  }) : super(
-          _cp858Symbols,
-          allowInvalid: allowInvalid,
-        );
+  const CodePage858Decoder({bool allowInvalid = false})
+    : super(_cp858Symbols, allowInvalid: allowInvalid);
 }
 
 /// Encodes texts into cp-858 / DOS-Latin-1 data
@@ -54,14 +48,13 @@ class CodePage858Encoder extends DosCodePageEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed, it will be encoded to ?
-  const CodePage858Encoder({
-    bool allowInvalid = false,
-  }) : super(_cp858Map, allowInvalid: allowInvalid);
+  const CodePage858Encoder({bool allowInvalid = false})
+    : super(_cp858Map, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _cp858Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈ€ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u{00AD}±‗¾¶§÷¸°¨·¹³²■\u{00A0}';
 
 const Map<int, int> _cp858Map = {

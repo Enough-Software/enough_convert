@@ -32256,6 +32256,4 @@ const Map<int, int> _encodeTable6 = {
 const int _encode7Low = 175615;
 const int _encode7High = 175616;
 
-const Map<int, int> _encodeTable7 = {
-  175615 - 175615: 0x87DC,
-};
+const Map<int, int> _encodeTable7 = {175615 - 175615: 0x87DC};

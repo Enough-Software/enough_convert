@@ -34,18 +34,25 @@ void main() {
       expect(const Latin10Decoder().convert(bytes), 'Hyggelig å møte deg!');
     });
 
-    test('Decode latin 10 with invalid value when invalid input is allowed',
-        () {
-      expect(
+    test(
+      'Decode latin 10 with invalid value when invalid input is allowed',
+      () {
+        expect(
           const Latin10Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
-          'Ææ�');
-    });
+          'Ææ�',
+        );
+      },
+    );
 
-    test('Decode latin 10 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin10Decoder().convert([0xC6, 0xE6, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 10 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin10Decoder().convert([0xC6, 0xE6, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -59,13 +66,13 @@ void main() {
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin10Codec().encode('Hyggelig å møte deg!'));
       expect(
-          bytes,
-          const Latin10Codec(allowInvalid: true)
-              .encode('Hyggelig å møte deg!'));
+        bytes,
+        const Latin10Codec(allowInvalid: true).encode('Hyggelig å møte deg!'),
+      );
       expect(
-          bytes,
-          const Latin10Codec(allowInvalid: false)
-              .encode('Hyggelig å møte deg!'));
+        bytes,
+        const Latin10Codec(allowInvalid: false).encode('Hyggelig å møte deg!'),
+      );
     });
 
     test('encode more latin 10 ', () {
@@ -85,17 +92,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 10 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin10Encoder(allowInvalid: true)
-          .convert('Hyggelig å møte deg!�');
-      expect(const Latin10Decoder().convert(bytes), 'Hyggelig å møte deg!?');
-    });
+    test(
+      'encode latin 10 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin10Encoder(
+          allowInvalid: true,
+        ).convert('Hyggelig å møte deg!�');
+        expect(const Latin10Decoder().convert(bytes), 'Hyggelig å møte deg!?');
+      },
+    );
 
-    test('encode latin 10 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin10Encoder().convert('Hyggelig å møte deg!�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 10 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin10Encoder().convert('Hyggelig å møte deg!�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

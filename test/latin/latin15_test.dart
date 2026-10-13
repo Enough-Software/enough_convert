@@ -30,24 +30,34 @@ void main() {
     });
 
     test('Decode latin 15', () {
-      final bytes =
-          const Latin15Encoder().convert('Il faut être bête quand même.');
-      expect(const Latin15Decoder().convert(bytes),
-          'Il faut être bête quand même.');
-    });
-
-    test('Decode latin 15 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Latin15Encoder().convert(
+        'Il faut être bête quand même.',
+      );
       expect(
-          const Latin15Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
-          'Ææ�');
+        const Latin15Decoder().convert(bytes),
+        'Il faut être bête quand même.',
+      );
     });
 
-    test('Decode latin 15 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin15Decoder().convert([0xC6, 0xE6, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 15 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Latin15Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
+          'Ææ�',
+        );
+      },
+    );
+
+    test(
+      'Decode latin 15 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin15Decoder().convert([0xC6, 0xE6, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,19 +67,26 @@ void main() {
     });
 
     test('encode latin 15', () {
-      final bytes =
-          const Latin15Encoder().convert('Il faut être bête quand même.');
+      final bytes = const Latin15Encoder().convert(
+        'Il faut être bête quand même.',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
       expect(
-          bytes, const Latin15Codec().encode('Il faut être bête quand même.'));
+        bytes,
+        const Latin15Codec().encode('Il faut être bête quand même.'),
+      );
       expect(
-          bytes,
-          const Latin15Codec(allowInvalid: true)
-              .encode('Il faut être bête quand même.'));
+        bytes,
+        const Latin15Codec(
+          allowInvalid: true,
+        ).encode('Il faut être bête quand même.'),
+      );
       expect(
-          bytes,
-          const Latin15Codec(allowInvalid: false)
-              .encode('Il faut être bête quand même.'));
+        bytes,
+        const Latin15Codec(
+          allowInvalid: false,
+        ).encode('Il faut être bête quand même.'),
+      );
     });
 
     test('encode more latin 15 ', () {
@@ -89,20 +106,28 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 15 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin15Encoder(allowInvalid: true)
-          .convert('Il faut être bête quand même.�');
-      expect(const Latin15Decoder().convert(bytes),
-          'Il faut être bête quand même.?');
-    });
+    test(
+      'encode latin 15 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin15Encoder(
+          allowInvalid: true,
+        ).convert('Il faut être bête quand même.�');
+        expect(
+          const Latin15Decoder().convert(bytes),
+          'Il faut être bête quand même.?',
+        );
+      },
+    );
 
-    test('encode latin 15 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+    test(
+      'encode latin 15 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () =>
               const Latin15Encoder().convert('Il faut être bête quand même.�'),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

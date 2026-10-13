@@ -34,18 +34,25 @@ void main() {
       expect(const Latin13Decoder().convert(bytes), 'Hyggelig å møte deg!');
     });
 
-    test('Decode latin 13 with invalid value when invalid input is allowed',
-        () {
-      expect(
+    test(
+      'Decode latin 13 with invalid value when invalid input is allowed',
+      () {
+        expect(
           const Latin13Decoder(allowInvalid: true).convert([0xC6, 0xE6, 0xFF1]),
-          'Ęę�');
-    });
+          'Ęę�',
+        );
+      },
+    );
 
-    test('Decode latin 13 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin13Decoder().convert([0xC6, 0xE6, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 13 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin13Decoder().convert([0xC6, 0xE6, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -59,13 +66,13 @@ void main() {
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin13Codec().encode('Hyggelig å møte deg!'));
       expect(
-          bytes,
-          const Latin13Codec(allowInvalid: true)
-              .encode('Hyggelig å møte deg!'));
+        bytes,
+        const Latin13Codec(allowInvalid: true).encode('Hyggelig å møte deg!'),
+      );
       expect(
-          bytes,
-          const Latin13Codec(allowInvalid: false)
-              .encode('Hyggelig å møte deg!'));
+        bytes,
+        const Latin13Codec(allowInvalid: false).encode('Hyggelig å møte deg!'),
+      );
     });
 
     test('encode more latin 13 ', () {
@@ -85,17 +92,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 13 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin13Encoder(allowInvalid: true)
-          .convert('Hyggelig å møte deg!�');
-      expect(const Latin13Decoder().convert(bytes), 'Hyggelig å møte deg!?');
-    });
+    test(
+      'encode latin 13 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin13Encoder(
+          allowInvalid: true,
+        ).convert('Hyggelig å møte deg!�');
+        expect(const Latin13Decoder().convert(bytes), 'Hyggelig å møte deg!?');
+      },
+    );
 
-    test('encode latin 13 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin13Encoder().convert('Hyggelig å møte deg!�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 13 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin13Encoder().convert('Hyggelig å møte deg!�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

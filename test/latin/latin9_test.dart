@@ -30,23 +30,31 @@ void main() {
     });
 
     test('Decode latin 9', () {
-      final bytes =
-          const Latin9Encoder().convert('Tanıştığımıza memnun oldum!');
+      final bytes = const Latin9Encoder().convert(
+        'Tanıştığımıza memnun oldum!',
+      );
       expect(
-          const Latin9Decoder().convert(bytes), 'Tanıştığımıza memnun oldum!');
+        const Latin9Decoder().convert(bytes),
+        'Tanıştığımıza memnun oldum!',
+      );
     });
 
     test('Decode latin 9 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin9Decoder(allowInvalid: true).convert([0xC4, 0xD9, 0xFF1]),
-          'ÄÙ�');
+        const Latin9Decoder(allowInvalid: true).convert([0xC4, 0xD9, 0xFF1]),
+        'ÄÙ�',
+      );
     });
 
-    test('Decode latin 9 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin9Decoder().convert([0xC4, 0xD9, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 9 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin9Decoder().convert([0xC4, 0xD9, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -56,18 +64,23 @@ void main() {
     });
 
     test('encode latin 9', () {
-      final bytes =
-          const Latin9Encoder().convert('Tanıştığımıza memnun oldum!');
+      final bytes = const Latin9Encoder().convert(
+        'Tanıştığımıza memnun oldum!',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin9Codec().encode('Tanıştığımıza memnun oldum!'));
       expect(
-          bytes,
-          const Latin9Codec(allowInvalid: true)
-              .encode('Tanıştığımıza memnun oldum!'));
+        bytes,
+        const Latin9Codec(
+          allowInvalid: true,
+        ).encode('Tanıştığımıza memnun oldum!'),
+      );
       expect(
-          bytes,
-          const Latin9Codec(allowInvalid: false)
-              .encode('Tanıştığımıza memnun oldum!'));
+        bytes,
+        const Latin9Codec(
+          allowInvalid: false,
+        ).encode('Tanıştığımıza memnun oldum!'),
+      );
     });
 
     test('encode more latin 9 ', () {
@@ -88,17 +101,23 @@ void main() {
     });
 
     test('encode latin 9 with invalid value when invalid input is allowed', () {
-      final bytes = const Latin9Encoder(allowInvalid: true)
-          .convert('Tanıştığımıza memnun oldum!�');
+      final bytes = const Latin9Encoder(
+        allowInvalid: true,
+      ).convert('Tanıştığımıza memnun oldum!�');
       expect(
-          const Latin9Decoder().convert(bytes), 'Tanıştığımıza memnun oldum!?');
+        const Latin9Decoder().convert(bytes),
+        'Tanıştığımıza memnun oldum!?',
+      );
     });
 
-    test('encode latin 9 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+    test(
+      'encode latin 9 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Latin9Encoder().convert('Tanıştığımıza memnun oldum!�'),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

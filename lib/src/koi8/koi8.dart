@@ -11,7 +11,7 @@ class KoiDecoder extends BaseDecoder {
   /// Set [allowInvalid] to true in case invalid characters sequences
   /// should be at least readable.
   const KoiDecoder(String symbols, {bool allowInvalid = false})
-      : super(symbols, 0x7F, allowInvalid: allowInvalid);
+    : super(symbols, 0x7F, allowInvalid: allowInvalid);
 }
 
 /// Provides a simple KOI8 encoder.
@@ -21,5 +21,5 @@ class KoiEncoder extends BaseEncoder {
   /// Set [allowInvalid] to true in case invalid characters
   /// should be translated to question marks.
   const KoiEncoder(Map<int, int> encodingMap, {bool allowInvalid = false})
-      : super(encodingMap, 0x7f, allowInvalid: allowInvalid);
+    : super(encodingMap, 0x7f, allowInvalid: allowInvalid);
 }

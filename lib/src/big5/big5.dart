@@ -134,7 +134,8 @@ class Big5Encoder extends Converter<String, List<int>> {
           dst.add(0x3f); // ASCII '?'
         } else {
           throw FormatException(
-              'Invalid character $r at position $nSrc in $input');
+            'Invalid character $r at position $nSrc in $input',
+          );
         }
       }
     }

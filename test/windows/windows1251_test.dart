@@ -26,27 +26,36 @@ void main() {
 
     test('Decode Windows1251', () {
       expect(const Windows1251Decoder().convert([0xC4, 0xD6, 0xFC]), 'ДЦь');
-      final bytes =
-          const Windows1251Encoder().convert('Радий познайомитися з Вами!');
-      expect(const Windows1251Decoder().convert(bytes),
-          'Радий познайомитися з Вами!');
-    });
-
-    test('Decode Windows1251 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Windows1251Encoder().convert(
+        'Радий познайомитися з Вами!',
+      );
       expect(
-          const Windows1251Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ДЦь�');
+        const Windows1251Decoder().convert(bytes),
+        'Радий познайомитися з Вами!',
+      );
     });
 
     test(
-        'Decode Windows1251 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+      'Decode Windows1251 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Windows1251Decoder(
+            allowInvalid: true,
+          ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          'ДЦь�',
+        );
+      },
+    );
+
+    test(
+      'Decode Windows1251 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Windows1251Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -56,11 +65,14 @@ void main() {
     });
 
     test('encode Windows1251', () {
-      final bytes =
-          const Windows1251Encoder().convert('Радий познайомитися з Вами!');
+      final bytes = const Windows1251Encoder().convert(
+        'Радий познайомитися з Вами!',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
-      expect(const Windows1251Decoder().convert(bytes),
-          'Радий познайомитися з Вами!');
+      expect(
+        const Windows1251Decoder().convert(bytes),
+        'Радий познайомитися з Вами!',
+      );
     });
 
     test('encode more Windows1251 ', () {
@@ -77,17 +89,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode Windows1251 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Windows1251Encoder(allowInvalid: true).convert('йз�');
-      expect(const Windows1251Decoder().convert(bytes), 'йз?');
-    });
+    test(
+      'encode Windows1251 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Windows1251Encoder(
+          allowInvalid: true,
+        ).convert('йз�');
+        expect(const Windows1251Decoder().convert(bytes), 'йз?');
+      },
+    );
 
     test(
-        'encode Windows1251 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Windows1251Encoder().convert('йз�'),
-          throwsA(isA<FormatException>()));
-    });
+      'encode Windows1251 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Windows1251Encoder().convert('йз�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

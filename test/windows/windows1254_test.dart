@@ -26,27 +26,36 @@ void main() {
 
     test('Decode Windows1254', () {
       expect(const Windows1254Decoder().convert([0xC4, 0xD6, 0xFC]), 'ÄÖü');
-      final bytes =
-          const Windows1254Encoder().convert('Tanıştığımıza memnun oldum!');
-      expect(const Windows1254Decoder().convert(bytes),
-          'Tanıştığımıza memnun oldum!');
-    });
-
-    test('Decode Windows1254 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Windows1254Encoder().convert(
+        'Tanıştığımıza memnun oldum!',
+      );
       expect(
-          const Windows1254Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ÄÖü�');
+        const Windows1254Decoder().convert(bytes),
+        'Tanıştığımıza memnun oldum!',
+      );
     });
 
     test(
-        'Decode Windows1254 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+      'Decode Windows1254 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Windows1254Decoder(
+            allowInvalid: true,
+          ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          'ÄÖü�',
+        );
+      },
+    );
+
+    test(
+      'Decode Windows1254 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Windows1254Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -76,18 +85,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode Windows1254 with invalid value when invalid input is allowed',
-        () {
-      final bytes =
-          const Windows1254Encoder(allowInvalid: true).convert('ÄÖü�');
-      expect(const Windows1254Decoder().convert(bytes), 'ÄÖü?');
-    });
+    test(
+      'encode Windows1254 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Windows1254Encoder(
+          allowInvalid: true,
+        ).convert('ÄÖü�');
+        expect(const Windows1254Decoder().convert(bytes), 'ÄÖü?');
+      },
+    );
 
     test(
-        'encode Windows1254 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Windows1254Encoder().convert('ÄÖü�'),
-          throwsA(isA<FormatException>()));
-    });
+      'encode Windows1254 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Windows1254Encoder().convert('ÄÖü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

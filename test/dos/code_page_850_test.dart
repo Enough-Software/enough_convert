@@ -28,27 +28,42 @@ void main() {
 
     test('Decode cp-850', () {
       expect(
-          const CodePage850Decoder().convert([0x0C, 0x0E, 0x7F, 0x9D]), '♀♫⌂Ø');
-      final bytes = const CodePage850Encoder()
-          .convert('hello world motörhead ruleß ok ô');
-      expect(const CodePage850Decoder().convert(bytes),
-          'hello world motörhead ruleß ok ô');
+        const CodePage850Decoder().convert([0x0C, 0x0E, 0x7F, 0x9D]),
+        '♀♫⌂Ø',
+      );
+      final bytes = const CodePage850Encoder().convert(
+        'hello world motörhead ruleß ok ô',
+      );
+      expect(
+        const CodePage850Decoder().convert(bytes),
+        'hello world motörhead ruleß ok ô',
+      );
     });
 
     test('Decode cp-850 with invalid value when invalid input is allowed', () {
       expect(
-          const CodePage850Decoder(allowInvalid: true)
-              .convert([0x0C, 0x0E, 0x7F, 0x9D, 0xFF1]),
-          '♀♫⌂Ø�');
+        const CodePage850Decoder(
+          allowInvalid: true,
+        ).convert([0x0C, 0x0E, 0x7F, 0x9D, 0xFF1]),
+        '♀♫⌂Ø�',
+      );
     });
 
-    test('Decode cp-850 with invalid value when invalid input is not allowed',
-        () {
-      expect(
-          () => const CodePage850Decoder()
-              .convert([0x0C, 0x0E, 0x7F, 0x9D, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode cp-850 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const CodePage850Decoder().convert([
+            0x0C,
+            0x0E,
+            0x7F,
+            0x9D,
+            0xFF1,
+          ]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -60,19 +75,24 @@ void main() {
     test('encode 850', () {
       var bytes = const CodePage850Encoder().convert('♫⌂Ø');
       expect(bytes, [0x0E, 0x7F, 0x9D]);
-      bytes =
-          const CodePage850Encoder().convert('hello world motörhead ruleß ok');
-      expect(const CodePage850Decoder().convert(bytes),
-          'hello world motörhead ruleß ok');
+      bytes = const CodePage850Encoder().convert(
+        'hello world motörhead ruleß ok',
+      );
+      expect(
+        const CodePage850Decoder().convert(bytes),
+        'hello world motörhead ruleß ok',
+      );
 
-      bytes = const CodePage850Encoder()
-          .convert('‼¶§▬abcABC┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄');
+      bytes = const CodePage850Encoder().convert(
+        '‼¶§▬abcABC┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
     });
 
     test('encode more cp-850 ', () {
       var bytes = const CodePage850Encoder().convert(
-          '⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u{00AD}±‗¾¶§÷¸°¨·¹³²■\u{00A0}');
+        '⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u{00AD}±‗¾¶§÷¸°¨·¹³²■\u{00A0}',
+      );
       var expected = List.generate(255 - 126, (index) => index + 127);
       expect(bytes, expected);
 
@@ -82,15 +102,20 @@ void main() {
     });
 
     test('encode cp-850 with invalid value when invalid input is allowed', () {
-      final bytes =
-          const CodePage850Encoder(allowInvalid: true).convert('ÄÖü�');
+      final bytes = const CodePage850Encoder(
+        allowInvalid: true,
+      ).convert('ÄÖü�');
       expect(const CodePage850Decoder().convert(bytes), 'ÄÖü?');
     });
 
-    test('encode cp-850 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const CodePage850Encoder().convert('ÄÖü�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode cp-850 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const CodePage850Encoder().convert('ÄÖü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

@@ -31,16 +31,22 @@ void main() {
 
     test('Decode koi8-r with invalid value when invalid input is allowed', () {
       expect(
-          const Koi8rDecoder(allowInvalid: true)
-              .convert([0xF1, 0xD4, 0xC0, 0xFF1]),
-          'Ятю�');
+        const Koi8rDecoder(
+          allowInvalid: true,
+        ).convert([0xF1, 0xD4, 0xC0, 0xFF1]),
+        'Ятю�',
+      );
     });
 
-    test('Decode koi8-r with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Koi8rDecoder().convert([0xF1, 0xD4, 0xC0, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode koi8-r with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Koi8rDecoder().convert([0xF1, 0xD4, 0xC0, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -59,7 +65,8 @@ void main() {
 
     test('encode more koi8-r ', () {
       final bytes = const Koi8rEncoder().convert(
-          '─│┌┐└┘├┤┬┴┼▀▄█▌▐░▒▓⌠■∙√≈≤≥\u{00A0}⌡°²·÷═║╒ё╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡Ё╢╣╤╥╦╧╨╩╪╫╬©юабцдефгхийклмнопярстужвьызшэщчъЮАБЦДЕФГХИЙКЛМНОПЯРСТУЖВЬЫЗШЭЩЧЪ');
+        '─│┌┐└┘├┤┬┴┼▀▄█▌▐░▒▓⌠■∙√≈≤≥\u{00A0}⌡°²·÷═║╒ё╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡Ё╢╣╤╥╦╧╨╩╪╫╬©юабцдефгхийклмнопярстужвьызшэщчъЮАБЦДЕФГХИЙКЛМНОПЯРСТУЖВЬЫЗШЭЩЧЪ',
+      );
       final expected = List.generate(0xFF - 0x7F, (index) => index + 0x80);
       expect(bytes, expected);
     });
@@ -69,10 +76,14 @@ void main() {
       expect(const Koi8rDecoder().convert(bytes), 'Ятю?');
     });
 
-    test('encode koi8-r with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Koi8rEncoder().convert('Ятю�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode koi8-r with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Koi8rEncoder().convert('Ятю�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

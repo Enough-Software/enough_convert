@@ -35,16 +35,22 @@ void main() {
 
     test('Decode latin 5 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin5Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'Фжќ�');
+        const Latin5Decoder(
+          allowInvalid: true,
+        ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+        'Фжќ�',
+      );
     });
 
-    test('Decode latin 5 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin5Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 5 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin5Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -57,12 +63,14 @@ void main() {
       final bytes = const Latin5Encoder().convert('Приятно встретиться!');
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin5Codec().encode('Приятно встретиться!'));
-      expect(bytes,
-          const Latin5Codec(allowInvalid: true).encode('Приятно встретиться!'));
       expect(
-          bytes,
-          const Latin5Codec(allowInvalid: false)
-              .encode('Приятно встретиться!'));
+        bytes,
+        const Latin5Codec(allowInvalid: true).encode('Приятно встретиться!'),
+      );
+      expect(
+        bytes,
+        const Latin5Codec(allowInvalid: false).encode('Приятно встретиться!'),
+      );
     });
 
     test('encode more latin 5 ', () {
@@ -84,10 +92,14 @@ void main() {
       expect(const Latin5Decoder().convert(bytes), 'Фжќ?');
     });
 
-    test('encode latin 5 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin5Encoder().convert('Фжќ�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 5 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin5Encoder().convert('Фжќ�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

@@ -37,9 +37,8 @@ class Koi8rEncoder extends KoiEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Koi8rEncoder({
-    bool allowInvalid = false,
-  }) : super(_koi8rSymbolMap, allowInvalid: allowInvalid);
+  const Koi8rEncoder({bool allowInvalid = false})
+    : super(_koi8rSymbolMap, allowInvalid: allowInvalid);
 }
 
 /// A KOI8-r compatible decoder
@@ -48,14 +47,13 @@ class Koi8rDecoder extends KoiDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Koi8rDecoder({
-    bool allowInvalid = false,
-  }) : super(_koi8rSymbols, allowInvalid: allowInvalid);
+  const Koi8rDecoder({bool allowInvalid = false})
+    : super(_koi8rSymbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _koi8rSymbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '─│┌┐└┘├┤┬┴┼▀▄█▌▐░▒▓⌠■∙√≈≤≥\u{00A0}⌡°²·÷═║╒ё╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡Ё╢╣╤╥╦╧╨╩╪╫╬©юабцдефгхийклмнопярстужвьызшэщчъЮАБЦДЕФГХИЙКЛМНОПЯРСТУЖВЬЫЗШЭЩЧЪ';
 
 const Map<int, int> _koi8rSymbolMap = {
@@ -186,5 +184,5 @@ const Map<int, int> _koi8rSymbolMap = {
   1069: 252,
   1065: 253,
   1063: 254,
-  1066: 255
+  1066: 255,
 };

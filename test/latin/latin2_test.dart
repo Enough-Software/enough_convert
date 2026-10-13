@@ -25,24 +25,33 @@ void main() {
 
     test('Decode latin 2', () {
       expect(const Latin2Decoder().convert([0xC4, 0xD6, 0xFC]), 'ÄÖü');
-      final bytes =
-          const Latin2Encoder().convert('hello world motörhead ruleß ok ô');
-      expect(const Latin2Decoder().convert(bytes),
-          'hello world motörhead ruleß ok ô');
+      final bytes = const Latin2Encoder().convert(
+        'hello world motörhead ruleß ok ô',
+      );
+      expect(
+        const Latin2Decoder().convert(bytes),
+        'hello world motörhead ruleß ok ô',
+      );
     });
 
     test('Decode latin 2 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin2Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ÄÖü�');
+        const Latin2Decoder(
+          allowInvalid: true,
+        ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+        'ÄÖü�',
+      );
     });
 
-    test('Decode latin 2 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin2Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 2 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin2Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -58,7 +67,9 @@ void main() {
 
       /// this works because umlauts are at the same position as in latin-1
       expect(
-          bytes, dart_convert.latin1.encode('hello world motörhead ruleß ok'));
+        bytes,
+        dart_convert.latin1.encode('hello world motörhead ruleß ok'),
+      );
 
       bytes = const Latin2Encoder().convert('Těší mě, že vás poznávám!');
       expect(bytes.any((element) => element > 0xFF), false);
@@ -66,7 +77,8 @@ void main() {
 
     test('encode more latin 2 ', () {
       var bytes = const Latin2Encoder().convert(
-          'ŽŻ°ą˛ł´ľśˇ¸šşťź˝žżŔÁÂĂÄĹĆÇČÉĘËĚÍÎĎĐŃŇÓÔŐÖ×ŘŮÚŰÜÝŢßŕáâăäĺćçčéęëěíîďđńňóôőö÷řůúűüýţ˙');
+        'ŽŻ°ą˛ł´ľśˇ¸šşťź˝žżŔÁÂĂÄĹĆÇČÉĘËĚÍÎĎĐŃŇÓÔŐÖ×ŘŮÚŰÜÝŢßŕáâăäĺćçčéęëěíîďđńňóôőö÷řůúűüýţ˙',
+      );
       var expected = List.generate(0xFF - 0xAD, (index) => index + 0xAE);
       expect(bytes, expected);
 
@@ -80,10 +92,14 @@ void main() {
       expect(const Latin2Decoder().convert(bytes), 'ÄÖü?');
     });
 
-    test('encode latin 2 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin2Encoder().convert('ÄÖü�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 2 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin2Encoder().convert('ÄÖü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

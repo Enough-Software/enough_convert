@@ -37,7 +37,7 @@ class Windows1255Decoder extends WindowsDecoder {
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
   const Windows1255Decoder({bool allowInvalid = false})
-      : super(_cp1255Symbols, allowInvalid: allowInvalid);
+    : super(_cp1255Symbols, allowInvalid: allowInvalid);
 }
 
 /// Encodes texts into windows 1255 data
@@ -47,7 +47,7 @@ class Windows1255Encoder extends WindowsEncoder {
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
   const Windows1255Encoder({bool allowInvalid = false})
-      : super(_cp1255Map, allowInvalid: allowInvalid);
+    : super(_cp1255Map, allowInvalid: allowInvalid);
 }
 
 const String _cp1255Symbols =

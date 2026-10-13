@@ -25,16 +25,44 @@ void main() {
 
     test('Decode big5', () {
       expect(
-          const Big5Decoder().convert(
-              [0x00D6, 0x00F7, 0x00D2, 0x00B3, 0x00B8, 0x00C5, 0x00BF, 0x00F6]),
-          '翋珜衙錶');
+        const Big5Decoder().convert([
+          0x00D6,
+          0x00F7,
+          0x00D2,
+          0x00B3,
+          0x00B8,
+          0x00C5,
+          0x00BF,
+          0x00F6,
+        ]),
+        '翋珜衙錶',
+      );
       final bytes = const Big5Encoder().convert('傳統');
       expect(const Big5Decoder().convert(bytes), '傳統');
     });
 
     test('Decode big5 with invalid value when invalid input is allowed', () {
       expect(
-          const Big5Decoder(allowInvalid: true).convert([
+        const Big5Decoder(allowInvalid: true).convert([
+          0x00D6,
+          0x00F7,
+          0x00D2,
+          0x00B3,
+          0x00B8,
+          0x00C5,
+          0x00BF,
+          0x00F6,
+          0xFFFF,
+        ]),
+        '翋珜衙錶�',
+      );
+    });
+
+    test(
+      'Decode big5 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Big5Decoder().convert([
             0x00D6,
             0x00F7,
             0x00D2,
@@ -43,27 +71,12 @@ void main() {
             0x00C5,
             0x00BF,
             0x00F6,
-            0xFFFF
+            0xFFFF,
           ]),
-          '翋珜衙錶�');
-    });
-
-    test('Decode big5 with invalid value when invalid input is not allowed',
-        () {
-      expect(
-          () => const Big5Decoder().convert([
-                0x00D6,
-                0x00F7,
-                0x00D2,
-                0x00B3,
-                0x00B8,
-                0x00C5,
-                0x00BF,
-                0x00F6,
-                0xFFFF
-              ]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -85,10 +98,14 @@ void main() {
       expect(const Big5Decoder().convert(bytes), '錶?');
     });
 
-    test('encode big5 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Big5Encoder().convert('翋珜衙錶�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode big5 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Big5Encoder().convert('翋珜衙錶�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

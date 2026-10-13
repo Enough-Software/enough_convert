@@ -26,27 +26,36 @@ void main() {
 
     test('Decode Windows1250', () {
       expect(const Windows1250Decoder().convert([0xC4, 0xD6, 0xFC]), 'ÄÖü');
-      final bytes = const Windows1250Encoder()
-          .convert('hello world motörhead ruleß ok ô');
-      expect(const Windows1250Decoder().convert(bytes),
-          'hello world motörhead ruleß ok ô');
-    });
-
-    test('Decode Windows1250 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Windows1250Encoder().convert(
+        'hello world motörhead ruleß ok ô',
+      );
       expect(
-          const Windows1250Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ÄÖü�');
+        const Windows1250Decoder().convert(bytes),
+        'hello world motörhead ruleß ok ô',
+      );
     });
 
     test(
-        'Decode Windows1250 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+      'Decode Windows1250 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Windows1250Decoder(
+            allowInvalid: true,
+          ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          'ÄÖü�',
+        );
+      },
+    );
+
+    test(
+      'Decode Windows1250 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Windows1250Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -58,12 +67,15 @@ void main() {
     test('encode Windows1250', () {
       var bytes = const Windows1250Encoder().convert('ÄÖü');
       expect(bytes, [0xC4, 0xD6, 0xFC]);
-      bytes =
-          const Windows1250Encoder().convert('hello world motörhead ruleß ok');
+      bytes = const Windows1250Encoder().convert(
+        'hello world motörhead ruleß ok',
+      );
 
       /// this works because umlauts are at the same position as in latin-1
       expect(
-          bytes, dart_convert.latin1.encode('hello world motörhead ruleß ok'));
+        bytes,
+        dart_convert.latin1.encode('hello world motörhead ruleß ok'),
+      );
 
       bytes = const Windows1250Encoder().convert('Těší mě, že vás poznávám!');
       expect(bytes.any((element) => element > 0xFF), false);
@@ -83,18 +95,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode Windows1250 with invalid value when invalid input is allowed',
-        () {
-      final bytes =
-          const Windows1250Encoder(allowInvalid: true).convert('ÄÖü�');
-      expect(const Windows1250Decoder().convert(bytes), 'ÄÖü?');
-    });
+    test(
+      'encode Windows1250 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Windows1250Encoder(
+          allowInvalid: true,
+        ).convert('ÄÖü�');
+        expect(const Windows1250Decoder().convert(bytes), 'ÄÖü?');
+      },
+    );
 
     test(
-        'encode Windows1250 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Windows1250Encoder().convert('ÄÖü�'),
-          throwsA(isA<FormatException>()));
-    });
+      'encode Windows1250 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Windows1250Encoder().convert('ÄÖü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

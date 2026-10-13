@@ -8,9 +8,7 @@ class Latin6Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin6Codec({
-    this.allowInvalid = false,
-  });
+  const Latin6Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin6Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin6Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin6SymbolMap, allowInvalid: allowInvalid);
+  const Latin6Encoder({bool allowInvalid = false})
+    : super(_latin6SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 6 /  iso-8859-6 data.
@@ -49,14 +46,13 @@ class Latin6Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin6Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin6Symbols, allowInvalid: allowInvalid);
+  const Latin6Decoder({bool allowInvalid = false})
+    : super(_latin6Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin6Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '???¤???????،\u{00AD}?????????????؛???؟?ءآأؤإئابةتثجحخدذرزسشصضطظعغ?????ـفقكلمنهوىيًٌٍَُِّْ?????????????';
 const Map<int, int> _latin6SymbolMap = {
   164: 164,

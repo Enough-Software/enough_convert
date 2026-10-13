@@ -8,9 +8,7 @@ class Latin8Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin8Codec({
-    this.allowInvalid = false,
-  });
+  const Latin8Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin8Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin8Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin8SymbolMap, allowInvalid: allowInvalid);
+  const Latin8Encoder({bool allowInvalid = false})
+    : super(_latin8SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 8 /  iso-8859-8 data.
@@ -49,14 +46,13 @@ class Latin8Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin8Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin8Symbols, allowInvalid: allowInvalid);
+  const Latin8Decoder({bool allowInvalid = false})
+    : super(_latin8Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin8Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '?¢£¤¥¦§¨©×«¬\u{00AD}®¯°±²³´µ¶·¸¹÷»¼½¾????????????????????????????????‗אבגדהוזחטיךכלםמןנסעףפץצקרשת??\u{8206}\u{8207}?';
 const Map<int, int> _latin8SymbolMap = {
   162: 162,

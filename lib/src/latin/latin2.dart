@@ -8,9 +8,7 @@ class Latin2Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin2Codec({
-    this.allowInvalid = false,
-  });
+  const Latin2Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin2Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin2Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin2SymbolMap, allowInvalid: allowInvalid);
+  const Latin2Encoder({bool allowInvalid = false})
+    : super(_latin2SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 2 /  iso-8859-2 data.
@@ -49,14 +46,13 @@ class Latin2Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin2Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin2Symbols, allowInvalid: allowInvalid);
+  const Latin2Decoder({bool allowInvalid = false})
+    : super(_latin2Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin2Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     'Ą˘Ł¤ĽŚ§¨ŠŞŤŹ\u{00AD}ŽŻ°ą˛ł´ľśˇ¸šşťź˝žżŔÁÂĂÄĹĆÇČÉĘËĚÍÎĎĐŃŇÓÔŐÖ×ŘŮÚŰÜÝŢßŕáâăäĺćçčéęëěíîďđńňóôőö÷řůúűüýţ˙';
 const Map<int, int> _latin2SymbolMap = {
   260: 161,

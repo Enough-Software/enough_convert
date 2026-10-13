@@ -26,27 +26,36 @@ void main() {
 
     test('Decode Windows1256', () {
       expect(const Windows1256Decoder().convert([0xC4, 0xD6, 0xFC]), 'ؤضü');
-      final bytes =
-          const Windows1256Encoder().convert('سلام اين يک متن تست است!');
-      expect(const Windows1256Decoder().convert(bytes),
-          'سلام اين يک متن تست است!');
-    });
-
-    test('Decode Windows1256 with invalid value when invalid input is allowed',
-        () {
+      final bytes = const Windows1256Encoder().convert(
+        'سلام اين يک متن تست است!',
+      );
       expect(
-          const Windows1256Decoder(allowInvalid: true)
-              .convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          'ؤضü�');
+        const Windows1256Decoder().convert(bytes),
+        'سلام اين يک متن تست است!',
+      );
     });
 
     test(
-        'Decode Windows1256 with invalid value when invalid input is not allowed',
-        () {
-      expect(
+      'Decode Windows1256 with invalid value when invalid input is allowed',
+      () {
+        expect(
+          const Windows1256Decoder(
+            allowInvalid: true,
+          ).convert([0xC4, 0xD6, 0xFC, 0xFF1]),
+          'ؤضü�',
+        );
+      },
+    );
+
+    test(
+      'Decode Windows1256 with invalid value when invalid input is not allowed',
+      () {
+        expect(
           () => const Windows1256Decoder().convert([0xC4, 0xD6, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -76,18 +85,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode Windows1256 with invalid value when invalid input is allowed',
-        () {
-      final bytes =
-          const Windows1256Encoder(allowInvalid: true).convert('ؤضü�');
-      expect(const Windows1256Decoder().convert(bytes), 'ؤضü?');
-    });
+    test(
+      'encode Windows1256 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Windows1256Encoder(
+          allowInvalid: true,
+        ).convert('ؤضü�');
+        expect(const Windows1256Decoder().convert(bytes), 'ؤضü?');
+      },
+    );
 
     test(
-        'encode Windows1256 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Windows1256Encoder().convert('ؤضü�'),
-          throwsA(isA<FormatException>()));
-    });
+      'encode Windows1256 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Windows1256Encoder().convert('ؤضü�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

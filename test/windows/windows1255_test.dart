@@ -50,13 +50,17 @@ void main() {
     });
 
     test('Throws FormatException if invalid input not allowed', () {
-      expect(() => codec.decode(windows1255InvalidBytes),
-          throwsA(isA<FormatException>()));
+      expect(
+        () => codec.decode(windows1255InvalidBytes),
+        throwsA(isA<FormatException>()),
+      );
     });
 
     test('Decodes invalid input to � if invalid input allowed', () {
-      expect(allowInvalidCodec.decode(windows1255InvalidBytes),
-          windows1255Invalid);
+      expect(
+        allowInvalidCodec.decode(windows1255InvalidBytes),
+        windows1255Invalid,
+      );
     });
   });
 
@@ -74,13 +78,20 @@ void main() {
     });
 
     test('Throws FormatException if invalid input not allowed', () {
-      expect(() => codec.encode(windows1255Invalid),
-          throwsA(isA<FormatException>()));
+      expect(
+        () => codec.encode(windows1255Invalid),
+        throwsA(isA<FormatException>()),
+      );
     });
 
     test('Encodes invalid input', () {
-      expect(allowInvalidCodec.encode(windows1255Invalid),
-          [0xF9, 0xEC, 0xE5, 0xED, 0x3F]);
+      expect(allowInvalidCodec.encode(windows1255Invalid), [
+        0xF9,
+        0xEC,
+        0xE5,
+        0xED,
+        0x3F,
+      ]);
     });
   });
 }

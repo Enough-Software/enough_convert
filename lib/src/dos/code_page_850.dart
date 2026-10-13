@@ -10,9 +10,7 @@ class CodePage850Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const CodePage850Codec({
-    this.allowInvalid = false,
-  });
+  const CodePage850Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -40,12 +38,8 @@ class CodePage850Decoder extends DosCodePageDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed, it will be decoded to �
-  const CodePage850Decoder({
-    bool allowInvalid = false,
-  }) : super(
-          _cp850Symbols,
-          allowInvalid: allowInvalid,
-        );
+  const CodePage850Decoder({bool allowInvalid = false})
+    : super(_cp850Symbols, allowInvalid: allowInvalid);
 }
 
 /// Encodes texts into cp-850 / DOS-Latin-1 data
@@ -54,14 +48,13 @@ class CodePage850Encoder extends DosCodePageEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed, it will be encoded to ?
-  const CodePage850Encoder({
-    bool allowInvalid = false,
-  }) : super(_cp850Map, allowInvalid: allowInvalid);
+  const CodePage850Encoder({bool allowInvalid = false})
+    : super(_cp850Map, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _cp850Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     '⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u{00AD}±‗¾¶§÷¸°¨·¹³²■\u{00A0}';
 
 const Map<int, int> _cp850Map = {

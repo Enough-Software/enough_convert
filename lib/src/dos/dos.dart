@@ -13,15 +13,13 @@ class DosCodePageDecoder extends BaseDecoder {
   ///
   /// Set [allowInvalid] to true in case invalid characters sequences
   /// should be at least readable.
-  const DosCodePageDecoder(
-    String symbols, {
-    bool allowInvalid = false,
-  }) : super.withNonAsciiStartBlock(
-          _dosCodePageCommonStartBlock,
-          symbols,
-          0x7e,
-          allowInvalid: allowInvalid,
-        );
+  const DosCodePageDecoder(String symbols, {bool allowInvalid = false})
+    : super.withNonAsciiStartBlock(
+        _dosCodePageCommonStartBlock,
+        symbols,
+        0x7e,
+        allowInvalid: allowInvalid,
+      );
 }
 
 /// Provides a simple windows codepage encoder.
@@ -30,12 +28,13 @@ class DosCodePageEncoder extends BaseEncoder {
   ///
   /// Set [allowInvalid] to true in case invalid characters
   /// should be translated to question marks.
-  const DosCodePageEncoder(Map<int, int> encodingMap,
-      {bool allowInvalid = false})
-      : super(
-          encodingMap,
-          0x7F,
-          allowInvalid: allowInvalid,
-          lowerEndIndex: 0x1F,
-        );
+  const DosCodePageEncoder(
+    Map<int, int> encodingMap, {
+    bool allowInvalid = false,
+  }) : super(
+         encodingMap,
+         0x7F,
+         allowInvalid: allowInvalid,
+         lowerEndIndex: 0x1F,
+       );
 }

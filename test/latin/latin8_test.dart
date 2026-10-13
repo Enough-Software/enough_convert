@@ -30,23 +30,31 @@ void main() {
     });
 
     test('Decode latin 8', () {
-      final bytes =
-          const Latin8Encoder().convert('נעים להכיר אותך.נעים להכיר אותך-.');
-      expect(const Latin8Decoder().convert(bytes),
-          'נעים להכיר אותך.נעים להכיר אותך-.');
+      final bytes = const Latin8Encoder().convert(
+        'נעים להכיר אותך.נעים להכיר אותך-.',
+      );
+      expect(
+        const Latin8Decoder().convert(bytes),
+        'נעים להכיר אותך.נעים להכיר אותך-.',
+      );
     });
 
     test('Decode latin 8 with invalid value when invalid input is allowed', () {
       expect(
-          const Latin8Decoder(allowInvalid: true).convert([0xB2, 0xB3, 0xFF1]),
-          '²³�');
+        const Latin8Decoder(allowInvalid: true).convert([0xB2, 0xB3, 0xFF1]),
+        '²³�',
+      );
     });
 
-    test('Decode latin 8 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin8Decoder().convert([0xC4, 0xD8, 0xFC, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 8 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin8Decoder().convert([0xC4, 0xD8, 0xFC, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -56,19 +64,26 @@ void main() {
     });
 
     test('encode latin 8', () {
-      final bytes =
-          const Latin8Encoder().convert('נעים להכיר אותך.נעים להכיר אותך-.');
+      final bytes = const Latin8Encoder().convert(
+        'נעים להכיר אותך.נעים להכיר אותך-.',
+      );
       expect(bytes.any((element) => element > 0xFF), false);
-      expect(bytes,
-          const Latin8Codec().encode('נעים להכיר אותך.נעים להכיר אותך-.'));
       expect(
-          bytes,
-          const Latin8Codec(allowInvalid: true)
-              .encode('נעים להכיר אותך.נעים להכיר אותך-.'));
+        bytes,
+        const Latin8Codec().encode('נעים להכיר אותך.נעים להכיר אותך-.'),
+      );
       expect(
-          bytes,
-          const Latin8Codec(allowInvalid: false)
-              .encode('נעים להכיר אותך.נעים להכיר אותך-.'));
+        bytes,
+        const Latin8Codec(
+          allowInvalid: true,
+        ).encode('נעים להכיר אותך.נעים להכיר אותך-.'),
+      );
+      expect(
+        bytes,
+        const Latin8Codec(
+          allowInvalid: false,
+        ).encode('נעים להכיר אותך.נעים להכיר אותך-.'),
+      );
     });
 
     test('encode more latin 8 ', () {
@@ -89,18 +104,25 @@ void main() {
     });
 
     test('encode latin 8 with invalid value when invalid input is allowed', () {
-      final bytes = const Latin8Encoder(allowInvalid: true)
-          .convert('נעים להכיר אותך.נעים להכיר אותך-.�');
-      expect(const Latin8Decoder().convert(bytes),
-          'נעים להכיר אותך.נעים להכיר אותך-.?');
+      final bytes = const Latin8Encoder(
+        allowInvalid: true,
+      ).convert('נעים להכיר אותך.נעים להכיר אותך-.�');
+      expect(
+        const Latin8Decoder().convert(bytes),
+        'נעים להכיר אותך.נעים להכיר אותך-.?',
+      );
     });
 
-    test('encode latin 8 with invalid value when invalid input is not allowed',
-        () {
-      expect(
-          () => const Latin8Encoder()
-              .convert('נעים להכיר אותך.נעים להכיר אותך-.�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 8 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin8Encoder().convert(
+            'נעים להכיר אותך.נעים להכיר אותך-.�',
+          ),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

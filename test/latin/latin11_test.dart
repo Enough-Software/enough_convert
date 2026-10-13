@@ -34,18 +34,25 @@ void main() {
       expect(const Latin11Decoder().convert(bytes), 'ยินดีที่ได้พบคุณ!');
     });
 
-    test('Decode latin 11 with invalid value when invalid input is allowed',
-        () {
-      expect(
+    test(
+      'Decode latin 11 with invalid value when invalid input is allowed',
+      () {
+        expect(
           const Latin11Decoder(allowInvalid: true).convert([0xC6, 0xC7, 0xFF1]),
-          'ฦว�');
-    });
+          'ฦว�',
+        );
+      },
+    );
 
-    test('Decode latin 11 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin11Decoder().convert([0xC6, 0xC7, 0xFF1]),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'Decode latin 11 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin11Decoder().convert([0xC6, 0xC7, 0xFF1]),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 
   group('Encoder tests', () {
@@ -58,10 +65,14 @@ void main() {
       final bytes = const Latin11Encoder().convert('ยินดีที่ได้พบคุณ!');
       expect(bytes.any((element) => element > 0xFF), false);
       expect(bytes, const Latin11Codec().encode('ยินดีที่ได้พบคุณ!'));
-      expect(bytes,
-          const Latin11Codec(allowInvalid: true).encode('ยินดีที่ได้พบคุณ!'));
-      expect(bytes,
-          const Latin11Codec(allowInvalid: false).encode('ยินดีที่ได้พบคุณ!'));
+      expect(
+        bytes,
+        const Latin11Codec(allowInvalid: true).encode('ยินดีที่ได้พบคุณ!'),
+      );
+      expect(
+        bytes,
+        const Latin11Codec(allowInvalid: false).encode('ยินดีที่ได้พบคุณ!'),
+      );
     });
 
     test('encode more latin 11 ', () {
@@ -81,17 +92,24 @@ void main() {
       expect(bytes, expected);
     });
 
-    test('encode latin 11 with invalid value when invalid input is allowed',
-        () {
-      final bytes = const Latin11Encoder(allowInvalid: true)
-          .convert('ยินดีที่ได้พบคุณ!�');
-      expect(const Latin11Decoder().convert(bytes), 'ยินดีที่ได้พบคุณ!?');
-    });
+    test(
+      'encode latin 11 with invalid value when invalid input is allowed',
+      () {
+        final bytes = const Latin11Encoder(
+          allowInvalid: true,
+        ).convert('ยินดีที่ได้พบคุณ!�');
+        expect(const Latin11Decoder().convert(bytes), 'ยินดีที่ได้พบคุณ!?');
+      },
+    );
 
-    test('encode latin 11 with invalid value when invalid input is not allowed',
-        () {
-      expect(() => const Latin11Encoder().convert('ยินดีที่ได้พบคุณ!�'),
-          throwsA(isA<FormatException>()));
-    });
+    test(
+      'encode latin 11 with invalid value when invalid input is not allowed',
+      () {
+        expect(
+          () => const Latin11Encoder().convert('ยินดีที่ได้พบคุณ!�'),
+          throwsA(isA<FormatException>()),
+        );
+      },
+    );
   });
 }

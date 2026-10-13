@@ -8,9 +8,7 @@ class Latin14Codec extends dart_convert.Encoding {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ? and decoded to �
-  const Latin14Codec({
-    this.allowInvalid = false,
-  });
+  const Latin14Codec({this.allowInvalid = false});
 
   /// Should invalid character codes be ignored?
   ///
@@ -38,9 +36,8 @@ class Latin14Encoder extends LatinEncoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be encoded to ?
-  const Latin14Encoder({
-    bool allowInvalid = false,
-  }) : super(_latin14SymbolMap, allowInvalid: allowInvalid);
+  const Latin14Encoder({bool allowInvalid = false})
+    : super(_latin14SymbolMap, allowInvalid: allowInvalid);
 }
 
 /// Decodes latin 14 /  iso-88514-14 data.
@@ -49,14 +46,13 @@ class Latin14Decoder extends LatinDecoder {
   ///
   /// Set [allowInvalid] to `true` for ignoring invalid data.
   /// When invalid data is allowed it  will be decoded to �
-  const Latin14Decoder({
-    bool allowInvalid = false,
-  }) : super(_latin14Symbols, allowInvalid: allowInvalid);
+  const Latin14Decoder({bool allowInvalid = false})
+    : super(_latin14Symbols, allowInvalid: allowInvalid);
 }
 
 // cSpell:disable
 const String _latin14Symbols =
-// ignore: lines_longer_than_80_chars
+    // ignore: lines_longer_than_80_chars
     'Ḃḃ£ĊċḊ§Ẁ©ẂḋỲ\u{00AD}®ŸḞḟĠġṀṁ¶ṖẁṗẃṠỳẄẅṡÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏŴÑÒÓÔÕÖṪØÙÚÛÜÝŶßàáâãäåæçèéêëìíîïŵñòóôõöṫøùúûüýŷÿ';
 const Map<int, int> _latin14SymbolMap = {
   7682: 161,
