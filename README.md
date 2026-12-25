@@ -2,7 +2,6 @@ Support for character encodings / charsets / codecs missing from `dart:convert`.
 
 Supports the following encodings:
 * Latin / ISO 8859 encodings:
-  * Latin 1 / ISO 8859-1
   * Latin 2 / ISO 8859-2
   * Latin 3 / ISO 8859-3
   * Latin 4 / ISO 8859-4
@@ -33,6 +32,8 @@ Supports the following encodings:
   * KOI8-R
   * KOI8-U
 * Big5
+
+For Latin 1 / ISO 8859-1, use `latin1` from `dart:convert`.
 
 ## Usage
 

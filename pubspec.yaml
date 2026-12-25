@@ -1,7 +1,13 @@
 name: enough_convert
 description: Support for character encodings / charsets / codecs missing from `dart:convert` - ISO 8859 / Latin, Windows, DOS, GBK, Big5, and KOI8 R/U.
-version: 1.7.1
+version: 1.7.2
 homepage: https://github.com/Enough-Software/enough_convert
+topics:
+  - character-encoding
+  - charset
+  - codec
+  - text-processing
+  - legacy-encodings
 
 environment:
   sdk: '>=3.11.0 <4.0.0'

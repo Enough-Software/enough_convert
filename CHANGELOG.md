@@ -1,8 +1,15 @@
+## 1.7.2
+- Fix 8-bit decoders to preserve null bytes (`0x00`) as `U+0000`.
+- Correct character mappings in ISO 8859-8, Windows-1255, and Windows-1256.
+
+- Thanks to [Saiyam Verma](https://github.com/Vermasaiyam) for both codec fixes.
+
 ## 1.7.1
-- Add cp-858,windows-1225 encoding support.
-- Expose base encoders and decoders.
+- Add CP-858 encoding support (CP-850 with the euro sign), thanks to [maurovanetti](https://github.com/maurovanetti).
+
+## 1.7.0
+- Add Windows-1255 encoding support and expose base encoders and decoders, thanks to [Jar0T](https://github.com/Jar0T).
 - Update dependencies.
-- Thanks to all [maurovanetti](https://github.com/maurovanetti) and [Jar0T](https://github.com/Jar0T)!
 
 ## 1.6.0
 - Add cp-850 / DOS-Latin-1 encoding support.
