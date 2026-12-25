@@ -70,7 +70,7 @@ class BaseDecoder extends dart_convert.Converter<List<int>, String> {
         final index = byte - (startIndex + 1);
         modified ??= List.from(input);
         modified[i] = symbols.codeUnitAt(index);
-      } else if (byte <= startBlockLength) {
+      } else if (byte > 0 && byte <= startBlockLength) {
         modified ??= List.from(input);
         modified[i] = startBlock!.codeUnitAt(byte - 1);
       }
