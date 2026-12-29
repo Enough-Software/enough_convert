@@ -56,11 +56,8 @@ class Big5Encoder extends Converter<String, List<int>> {
 
   @override
   List<int> convert(String input, [int start = 0, int? end]) {
-    var runes = input.runes.toList(growable: false);
-    final usedEnd = RangeError.checkValidRange(start, end, runes.length);
-    if (start > 0 || usedEnd < runes.length) {
-      runes = runes.sublist(start, usedEnd);
-    }
+    final usedEnd = RangeError.checkValidRange(start, end, input.length);
+    final runes = input.substring(start, usedEnd).runes.toList(growable: false);
 
     int? r = 0;
     const size = 1;
@@ -72,7 +69,7 @@ class Big5Encoder extends Converter<String, List<int>> {
         ..add(r % 256);
     }
 
-    for (var nSrc = start; nSrc < usedEnd; nSrc += size) {
+    for (var nSrc = 0; nSrc < runes.length; nSrc += size) {
       r = runes[nSrc];
 
       // Decode a 1-byte rune.
