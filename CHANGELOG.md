@@ -1,3 +1,11 @@
+## 1.7.3
+- Fix GBK encoding for string slices, large chunks, and characters outside the Basic Multilingual Plane.
+- Fix chunked GBK decoding when a two-byte character spans input slices, including slices with nonzero start offsets.
+- Fix the Big5 encoder to respect the requested start and end offsets.
+- Update the ISO 8859-8 encoding test to use the correct left-to-right and right-to-left marks (`U+200E` and `U+200F`).
+
+- Thanks to [Saiyam Verma](https://github.com/Vermasaiyam) for all four changes.
+
 ## 1.7.2
 - Fix 8-bit decoders to preserve null bytes (`0x00`) as `U+0000`.
 - Correct character mappings in ISO 8859-8, Windows-1255, and Windows-1256.
