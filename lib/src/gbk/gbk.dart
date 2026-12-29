@@ -82,16 +82,8 @@ class GbkEncoder extends Converter<String, List<int>> {
   /// `string.substring(start, end)` is converted.
   @override
   Uint8List convert(String string, [int start = 0, int? end]) {
-    final stringLength = string.length;
-    final usedEnd = RangeError.checkValidRange(start, end, stringLength);
-    final length = usedEnd - start;
-    if (length == 0) {
-      return Uint8List(0);
-    }
-
-    final encoder = _GbkStreamEncoder.withBufferSize(stringLength * 2);
-    final ending = encoder.encode(string, start, usedEnd);
-    return encoder._buffer.sublist(0, ending);
+    final usedEnd = RangeError.checkValidRange(start, end, string.length);
+    return _encodeGbk(string, start, usedEnd);
   }
 
   /// Starts a chunked conversion.
@@ -102,67 +94,44 @@ class GbkEncoder extends Converter<String, List<int>> {
   StringConversionSink startChunkedConversion(Sink<List<int>> sink) =>
       _GbkEncoderSink(
         (sink is ByteConversionSink) ? sink : ByteConversionSink.from(sink),
-        _GbkStreamEncoder(),
       );
 }
 
-/// This class encodes Strings to UTF-8 code units (unsigned 8 bit integers).
-class _GbkStreamEncoder {
-  _GbkStreamEncoder() : this.withBufferSize(_defaultByteBufferSize);
+/// Encodes `input.substring(start, end)` to GBK code units.
+Uint8List _encodeGbk(String input, int start, int end) {
+  // every UTF-16 code unit takes at most 2 bytes.
+  final buffer = Uint8List((end - start) * 2);
+  var targetIndex = 0;
 
-  _GbkStreamEncoder.withBufferSize(int bufferSize)
-    : _buffer = _createBuffer(bufferSize);
+  for (var srcIndex = start; srcIndex < end; srcIndex++) {
+    final codeUnit = input.codeUnitAt(srcIndex);
 
-  final Uint8List _buffer;
-
-  static const _defaultByteBufferSize = 1024;
-
-  /// Allow an implementation to pick the most efficient way of storing bytes.
-  static Uint8List _createBuffer(int size) => Uint8List(size);
-
-  int encode(String input, int start, int end) {
-    final source = input.codeUnits;
-    var srcIndex = 0;
-    var targetIndex = 0;
-
-    while (srcIndex < source.length) {
-      final codeUnit = source[srcIndex];
-      // ignore non-BMP String character
-      if (_isLeadSurrogate(codeUnit) || _isTailSurrogate(codeUnit)) {
-        _buffer[targetIndex++] = _replacementCharacterGBK;
-        srcIndex++;
-        srcIndex++;
-        continue;
-      }
-
-      if (_isAscii(codeUnit)) {
-        _buffer[targetIndex++] = codeUnit;
-        srcIndex++;
-        continue;
-      }
-
-      final gbkCode = _utf16ToGBKMap[codeUnit];
-      if (gbkCode != null) {
-        _buffer[targetIndex++] = (gbkCode >> 8) & 0xff;
-        _buffer[targetIndex++] = gbkCode & 0xff;
-      } else {
-        // unknown GBK code;
-        _buffer[targetIndex++] = (_replacementCharacterGBK >> 8) & 0xff;
-        _buffer[targetIndex++] = _replacementCharacterGBK & 0xff;
-      }
-      srcIndex++;
+    if (_isAscii(codeUnit)) {
+      buffer[targetIndex++] = codeUnit;
+      continue;
     }
-    return targetIndex;
+
+    // a surrogate pair is replaced once, at its lead surrogate.
+    if (_isTailSurrogate(codeUnit) &&
+        srcIndex > 0 &&
+        _isLeadSurrogate(input.codeUnitAt(srcIndex - 1))) {
+      continue;
+    }
+
+    // surrogates are not in the map, so they are replaced like unknown codes.
+    final gbkCode = _utf16ToGBKMap[codeUnit] ?? _replacementCharacterGBK;
+    buffer[targetIndex++] = (gbkCode >> 8) & 0xff;
+    buffer[targetIndex++] = gbkCode & 0xff;
   }
+  return Uint8List.sublistView(buffer, 0, targetIndex);
 }
 
 /// This class encodes chunked strings to GBK code units (unsigned 8-bit
 /// integers).
 /// stateless, String input, 2Bytes GBK output.
 class _GbkEncoderSink with StringConversionSinkMixin {
-  _GbkEncoderSink(this._sink, this._encoder);
+  _GbkEncoderSink(this._sink);
   final ByteConversionSink _sink;
-  final _GbkStreamEncoder _encoder;
 
   @override
   void close() {
@@ -171,8 +140,7 @@ class _GbkEncoderSink with StringConversionSinkMixin {
 
   @override
   void addSlice(String input, int start, int end, bool isLast) {
-    final index = _encoder.encode(input, start, end);
-    _sink.addSlice(_encoder._buffer, 0, index, isLast);
+    _sink.add(_encodeGbk(input, start, end));
     if (isLast) {
       close();
     }
