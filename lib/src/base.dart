@@ -161,11 +161,12 @@ class BaseEncoder extends dart_convert.Converter<String, List<int>> {
 
   @override
   List<int> convert(String input, [int start = 0, int? end]) {
-    var runesList = input.runes.toList(growable: false);
-    final usedEnd = RangeError.checkValidRange(start, end, runesList.length);
-    if (start > 0 || usedEnd < runesList.length) {
-      runesList = runesList.sublist(start, usedEnd);
-    }
+    // start and end are positions in the string, not in its runes.
+    final usedEnd = RangeError.checkValidRange(start, end, input.length);
+    final runesList = input
+        .substring(start, usedEnd)
+        .runes
+        .toList(growable: false);
     for (var i = 0; i < runesList.length; i++) {
       final rune = runesList[i];
       if (rune > startIndex || (rune <= lowerEndIndex && rune > 0)) {
