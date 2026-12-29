@@ -240,13 +240,8 @@ class _GbkConversionSink extends ByteConversionSink {
   @override
   void close() {
     _decoder.close();
-    if (_buffer.isNotEmpty) {
-      final accumulated = _buffer.toString();
-      _buffer.clear();
-      _chunkedSink.addSlice(accumulated, 0, accumulated.length, true);
-    } else {
-      _chunkedSink.close();
-    }
+    _flushBuffer();
+    _chunkedSink.close();
   }
 
   @override
@@ -257,14 +252,16 @@ class _GbkConversionSink extends ByteConversionSink {
   @override
   void addSlice(List<int> chunk, int startIndex, int endIndex, bool isLast) {
     _decoder.convert(chunk, startIndex, endIndex);
-    if (_buffer.isNotEmpty) {
-      final accumulated = _buffer.toString();
-      _chunkedSink.addSlice(accumulated, 0, accumulated.length, isLast);
-      _buffer.clear();
-      return;
-    }
+    _flushBuffer();
     if (isLast) {
       close();
+    }
+  }
+
+  void _flushBuffer() {
+    if (_buffer.isNotEmpty) {
+      _chunkedSink.add(_buffer.toString());
+      _buffer.clear();
     }
   }
 }
@@ -313,8 +310,8 @@ class _GbkStreamDecoder {
   void convert(List<int> codeUnits, int startIndex, int endIndex) {
     var begin = startIndex;
     // if _firstByte > 0, we need to finish last time's job first.
-    if (hasPartialInput) {
-      final code = (_firstByte << 8) + (codeUnits[0] & 0xff);
+    if (hasPartialInput && startIndex < endIndex) {
+      final code = (_firstByte << 8) + (codeUnits[startIndex] & 0xff);
       final char = _gbkToUtf16Map[code];
       if (char == null && !_allowInvalid) {
         throw FormatException(
