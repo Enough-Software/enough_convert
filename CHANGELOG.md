@@ -1,3 +1,6 @@
+## Unreleased
+- Fix 8-bit encoders throwing a `RangeError` on chunked input with characters outside the Basic Multilingual Plane.
+
 ## 1.7.3
 - Fix GBK encoding for string slices, large chunks, and characters outside the Basic Multilingual Plane.
 - Fix chunked GBK decoding when a two-byte character spans input slices, including slices with nonzero start offsets.
